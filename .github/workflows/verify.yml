@@ -57,7 +57,9 @@ jobs:
           $env:TLA2TOOLS = ($toolJson | ConvertFrom-Json).path
           npm ci --prefix "$run/scripts" --ignore-scripts --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $env:NODE_OPTIONS = '--disable-warning=ExperimentalWarning --import=' + ([uri]"$run/scripts/test/host.mjs").AbsoluteUri
+          $hostUrl = node -p "require('node:url').pathToFileURL(process.argv[1]).href" "$run/scripts/test/host.mjs"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:NODE_OPTIONS = "--disable-warning=ExperimentalWarning --import=$hostUrl"
           npm --prefix "$run/scripts" test
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -m unittest discover -s "$run/scripts/tests" -v

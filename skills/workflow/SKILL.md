@@ -9,7 +9,7 @@ Read the [runtime contract](references/runtime.md), then choose one domain below
 
 | Requested outcome | Read next |
 |---|---|
-| Understand, triage, explain, recall, or sharpen a task | [Investigate](routes/investigate.md) |
+| Understand, triage, explain, recall, sharpen a task, or reframe a project description | [Investigate](routes/investigate.md) |
 | Design, implement, fix, simplify, improve performance, or refine UI | [Code](routes/code.md) |
 | Inspect or maintain a GitHub PR, branch, or worktree | [PR](routes/pr.md) |
 | Prove behavior, inspect evidence, or assess a measurement | [Verify](routes/verify.md) |

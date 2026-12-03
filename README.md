@@ -34,6 +34,7 @@ Describe the task in the nanobot conversation. When scopes overlap, use `$workfl
 - For a known Linear task, use `Resolves` for the PR intended to complete the Issue, even while review or CI is pending; use `Contributes to` for partial delivery and `Related to` for context only. Include clickable Issue links in the PR body and verify the effective relationship. Automatic merge transitions depend on the repository integration and team workflow.
 - Technical explanations focus on behavior and end-to-end correctness, using Mermaid when relationships are clearer as a diagram. A PR introduction starts with the scenario, failure, and consequence without the change; implementation review is a separate request.
 - `$workflow sharpen <task>` returns a rewritten prompt that asks for experiments to settle empirical choices, without executing the task or granting extra authority. Product and preference choices stay with you. `$workflow ketchup` gives a concise update while listing every item awaiting your decision, with the context needed to decide.
+- `$workflow reframe <description>` explains what practitioners call the behavior you describe, checks how real projects use those terms, and rewrites your description without changing files.
 
 For example:
 

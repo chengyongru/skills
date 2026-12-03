@@ -168,6 +168,18 @@
             "Cursor-specific model slugs, reasoning budgets, agents, and the generated Claude Code adapter.",
             "Upstream forge watchers and plan-checker deletion: those executable helpers were not part of this nanobot port."
           ]
+        },
+        {
+          "version": "0.15.48",
+          "commit": "9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc",
+          "source_files": [
+            {
+              "path": "skills/reframe/SKILL.md",
+              "sha256": "1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3",
+              "targets": ["skills/workflow/workflows/investigate/reframe/workflow.md"]
+            }
+          ],
+          "adaptations": ["Route reframe through the existing workflow entry and return the rewritten description in chat without editing files."]
         }
       ]
     }
@@ -244,6 +256,7 @@
       "reflect": "skills/workflow/workflows/authoring/reflect/workflow.md",
       "repo-prose": "skills/workflow/workflows/writing/prose/workflow.md",
       "setup-pstack": "skills/workflow/workflows/authoring/settings/workflow.md",
+      "reframe": "skills/workflow/workflows/investigate/reframe/workflow.md",
       "sharpen": "skills/workflow/workflows/investigate/sharpen/workflow.md",
       "show-me-your-work": "skills/workflow/workflows/coordinate/decision-log/workflow.md",
       "simplify": "skills/workflow/workflows/code/simplify/workflow.md",

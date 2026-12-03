@@ -11,6 +11,7 @@ Choose the question the user actually asked. Keep analysis read-only; follow-up 
 | Help me understand the mechanism and rationale together | [Teach](../workflows/investigate/teach/workflow.md) |
 | Restate the goal before work (`in-your-own-words`) | [Understand](../workflows/investigate/understand/workflow.md) |
 | Rewrite a task prompt without executing it (`sharpen`) | [Sharpen](../workflows/investigate/sharpen/workflow.md) |
+| What do practitioners call what I’m building, and how can I describe it more precisely? (`reframe`) | [Reframe](../workflows/investigate/reframe/workflow.md) |
 | Reconstruct relevant prior work (`recall`) | [Recall](../workflows/investigate/recall/workflow.md) |
 | Catch me up on this chat (`ketchup`) | [Catch up](../workflows/investigate/catch-up/workflow.md) |
 | Restate the last reply without jargon (`bro`) | [Plain language](../workflows/investigate/plain-language/workflow.md) |
