@@ -45,7 +45,7 @@ class ToolCacheTests(unittest.TestCase):
             self.assertEqual(target.read_bytes(), data)
             self.assertEqual(tool.prepare(Path(temp), check=True), target)
             self.assertEqual(network.call_count, 1)
-            self.assertEqual(list(Path(temp).iterdir()), [target])
+            self.assertEqual(list(Path(temp).resolve().iterdir()), [target])
 
     def test_cache_inside_package_is_refused(self):
         with patch.object(tool, 'urlopen') as network:
