@@ -94,12 +94,18 @@ def stop_group() -> None:
     os.killpg(os.getpgrp(), signal.SIGKILL)
 
 
+def wait_for_eof() -> None:
+    # A daemon can still be blocked here at shutdown; never hold stdin's buffered lock.
+    while os.read(sys.stdin.fileno(), 4096):
+        pass
+
+
 def gate(command: list[str]) -> int:
     if sys.stdin.buffer.readline() != b'go\n':
         return 2
     if os.name != 'nt':
         def orphaned() -> None:
-            sys.stdin.buffer.read()
+            wait_for_eof()
             stop_group()
         threading.Thread(target=orphaned, daemon=True).start()
     child = subprocess.Popen(command, stdin=subprocess.DEVNULL,
@@ -113,7 +119,7 @@ def gate(command: list[str]) -> int:
 def supervise(stage: Path, temporary: Path, command: list[str]) -> int:
     disconnected = threading.Event()
     def watch_parent() -> None:
-        sys.stdin.buffer.read()
+        wait_for_eof()
         disconnected.set()
     threading.Thread(target=watch_parent, daemon=True).start()
     job = WindowsJob() if os.name == 'nt' else None
