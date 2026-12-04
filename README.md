@@ -26,7 +26,7 @@ $workflow Briefly explain what you can help me with. Do not modify any files.
 
 ## Use
 
-Describe the task in the nanobot conversation. When scopes overlap, use `$workflow` to select the entry point explicitly. For Herdr pane control, install the official `$herdr` skill separately from the output of `herdr --skill` and invoke it inside Herdr.
+Describe the task in the nanobot conversation. When scopes overlap, use `$workflow` to select the entry point explicitly.
 
 - Work in the main agent by default. Delegate only when independent work can run in parallel and the benefit justifies extra token and coordination costs; do not repeat a child's assignment. Each worker reads the same bounded worker contract.
 - `how` explains the code in one pass, `why` follows recorded decision history, and `reflect` proposes durable skill improvements without reviewer agents. `architect` compares two sketches directly and uses `arena` for large or contested designs. Large, cross-cutting, or unattended tasks use `figure-it-out` to design a scoped workflow first.

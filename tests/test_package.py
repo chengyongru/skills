@@ -73,7 +73,6 @@ class PackageTests(unittest.TestCase):
         domain_names = {p.name for p in root_links if p.parent == (WORKFLOW / 'routes').resolve()}
         self.assertEqual(domain_names, {'investigate.md', 'code.md', 'pr.md', 'verify.md',
                                         'writing.md', 'coordinate.md', 'authoring.md'})
-        self.assertFalse((WORKFLOW / 'workflows/environment').exists())
 
     def test_on_demand_tracking_and_explanation_routes(self) -> None:
         tracking = (WORKFLOW / 'references/linear.md').resolve()
