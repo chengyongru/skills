@@ -54,10 +54,6 @@
         "web-design-taste/references/nanobot-calibration.md": "c610376c22d75dfa771a584c4d4b3798ee6c7aed6e0382d291ff79a3142bf8d3"
       },
       "helper_sha256_lf": {
-        "herdr-scode-delegate/scripts/delegate-scode.ps1": "67ca38f01d9ffd4840b2b5697009295d9aee2465d92fa7172c34a2c4fa8ca1b8",
-        "herdr-worktree-right/scripts/open-worktree-right.ps1": "1dc207dcd893ed0b56d4b212e7ab8c9f98f874cd8eac79b7733416f272f1b9b7",
-        "herdr-worktree-right/scripts/open-worktree-right.py": "e998e047817e4744432c9923a4d7d8e73fba06690af0de24d149292891f247e8",
-        "herdr-worktree-right/scripts/test_open_worktree_right.py": "74739c32455631bd2c950203d34ec994146d9e76e76f7ced906b60f2366e8e15",
         "nanobot-webui-verify/scripts/webui_runtime.py": "013c898588a6a0ab54cbc16bc94bc2ea6217dee29789ba4a0ea588ecb135811d",
         "pr-label/scripts/pr_label.py": "000b7007b23b4b0a1d2eddbb2188670f1c6249473a7c68b0d6e1808d8c7a2069",
         "pr-metadata/scripts/pr_metadata.py": "ff693dcfdded029edb30cced882d9296b5566d36002363128d3cb4e87ca6e50b",
@@ -209,8 +205,6 @@
       "create-verification-skill": "skills/workflow/workflows/authoring/create-verifier/workflow.md",
       "create-formal-verification-skill": "skills/workflow/workflows/authoring/create-formal-verifier/workflow.md",
       "figure-it-out": "skills/workflow/workflows/coordinate/playbook/workflow.md",
-      "herdr-scode-delegate": "skills/workflow/workflows/environment/delegate/workflow.md",
-      "herdr-worktree-right": "skills/workflow/workflows/environment/worktree-right/workflow.md",
       "how": "skills/workflow/workflows/investigate/how/workflow.md",
       "in-your-own-words": "skills/workflow/workflows/investigate/understand/workflow.md",
       "interrogate": "skills/workflow/workflows/pr/review/methods/interrogate.md",
@@ -276,7 +270,7 @@
       "Replace the flat catalogs with one domain router.",
       "Merge adversarial review into PR review methods and comment review into simplify methods.",
       "Merge technical-writing and unslop into repository prose methods.",
-      "Keep concrete PR, worktree, WebUI, verification, design, and Herdr helpers with their workflows.",
+      "Keep concrete PR, worktree, WebUI, verification, and design helpers with their workflows. Leave Herdr pane control to its official skill.",
       "Select commands and proof from the target repository; keep HKUDS/nanobot resources in an optional project adapter.",
       "Keep principles and playbooks as linked references, not separately discoverable skills.",
       "Preserve the reviewed working-copy contract improvements in the personal skills source.",

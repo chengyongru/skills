@@ -23,7 +23,6 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -B -m unittest discover -s tests -v
       - run: python -B -m unittest discover -s skills/workflow/workflows/pr/worktree/tests -v
-      - run: python -B -m unittest discover -s skills/workflow/workflows/environment/worktree-right/scripts -p "test_*.py" -v
 
   statechart:
     strategy:

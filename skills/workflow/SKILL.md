@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: "Engineering workflows for maintaining software projects: investigate and explain problems, design and change code or UI, maintain GitHub PRs, verify behavior, write technical prose, coordinate bounded work, and use Herdr. Select a domain, then load only the relevant workflow. Use $workflow with a task or match a clear request."
+description: "Engineering workflows for maintaining software projects: investigate and explain problems, design and change code or UI, maintain GitHub PRs, verify behavior, write technical prose, and coordinate bounded work. Select a domain, then load only the relevant workflow. Use $workflow with a task or match a clear request."
 ---
 
 # Workflow
@@ -16,7 +16,6 @@ Read the [runtime contract](references/runtime.md), then choose one domain below
 | Write or revise documentation, comments, or technical prose | [Writing](routes/writing.md) |
 | Coordinate parallel work, a longer plan, or a handoff | [Coordinate](routes/coordinate.md) |
 | Configure or improve workflows and author verification skills | [Authoring](routes/authoring.md) |
-| Open a Herdr pane or explicitly delegate to scode | [Environment](routes/environment.md) |
 
 For a small task, use the shortest matching workflow directly. For large, cross-cutting, or unattended work, use the Coordinate route to design the workflow first. Load additional domains only when those phases are reached; do not read every route, enumerate all workflows, or preload the principles catalog.
 

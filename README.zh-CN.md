@@ -26,7 +26,7 @@ $workflow 用几句话介绍你能帮我做什么；只做说明，不要修改�
 
 ## 使用
 
-直接在 nanobot 对话中描述任务；任务范围重叠时，用 `$workflow` 明确选择入口。
+直接在 nanobot 对话中描述任务；任务范围重叠时，用 `$workflow` 明确选择入口。要操作 Herdr 窗格，请用 `herdr --skill` 的输出单独安装官方 `$herdr` 技能，并在 Herdr 内调用。
 
 - 默认由主 agent 完成；仅在任务适合拆分为独立并行工作，且收益值得额外 token 和协调成本时使用 subagent。主 agent 不重复执行子任务，每个 worker 都先读取统一的有界任务约定。
 - `how` 一次完成代码理解和解释，`why` 追溯有记录的设计原因，`reflect` 直接提出持久的 skill 改进，不再启动多个复盘 agent。`architect` 直接比较两种设计，大型或有争议的设计才进入 `arena`。大型、跨领域或无人值守任务通过 `figure-it-out` 先设计有明确范围的流程。

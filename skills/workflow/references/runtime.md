@@ -34,7 +34,7 @@ Use the fields and operations exposed by the current tool schemas. Ask questions
 - Start every delegated brief with `Read <absolute-path-to-worker.md> first.`, pointing to the [worker contract](worker.md). Include the goal, exact paths/snapshot, allowed actions, acceptance criteria, output bounds, protected work, and user checkpoints. Writing workers need exclusive worktrees or disjoint outputs. Pass only selected workflow paths; a worker's nested brief inherits the same contract and may not broaden authorization.
 - Private task IDs are session-scoped and not durable chat handles. Do not enumerate unrelated conversations to find children. `send` is advisory; use cancellation where required and verify final task/process state before claiming a stop.
 - Inspect reports and verify important claims against their evidence and the integrated result. A silent task is not grounds for restarting it. A failed task needs a bounded, evidence-based recovery, not an unbounded retry loop.
-- Native subagents and explicitly requested [Herdr scode delegation](../workflows/environment/delegate/workflow.md) are different mechanisms. Never launch an external agent as a hidden substitute for missing native capabilities.
+- Never launch an external agent as a hidden substitute for missing native capabilities.
 
 ## Persistence and package ownership
 
