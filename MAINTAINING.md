@@ -28,7 +28,7 @@ Run the shared helper from its installed path with `-B` to avoid writing bytecod
 python -B "<plugin-root>/skills/workflow/scripts/workflow.py" paths
 ```
 
-`paths` prints external settings and task directories without writing state. `log` appends sanitized TSV rows to an external log. `worktrees --repo <repo>` reads registered worktrees without fetching or deleting them. GitHub, browser, PowerShell, and Herdr workflows have prerequisites; see the relevant workflow and [runtime contract](skills/workflow/references/runtime.md).
+`paths` prints external settings and task directories without writing state. `log` appends sanitized TSV rows to an external log. `worktrees --repo <repo>` reads registered worktrees without fetching or deleting them. GitHub, browser, and PowerShell workflows have prerequisites; see the relevant workflow and [runtime contract](skills/workflow/references/runtime.md).
 
 ## Verify changes
 
@@ -37,7 +37,6 @@ Use Python 3.11+ and Git in a separate source workspace:
 ```text
 python -B -m unittest discover -s tests -v
 python -B -m unittest discover -s skills/workflow/workflows/pr/worktree/tests -v
-python -B -m unittest discover -s skills/workflow/workflows/environment/worktree-right/scripts -p "test_*.py" -v
 ```
 
 When a compatible nanobot installation is available, package tests run the native loader test; otherwise they explicitly skip it. Native integration checks should use the target nanobot's environment.

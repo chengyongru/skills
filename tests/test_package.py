@@ -72,7 +72,7 @@ class PackageTests(unittest.TestCase):
         self.assertIn((WORKFLOW / 'references/runtime.md').resolve(), root_links)
         domain_names = {p.name for p in root_links if p.parent == (WORKFLOW / 'routes').resolve()}
         self.assertEqual(domain_names, {'investigate.md', 'code.md', 'pr.md', 'verify.md',
-                                        'writing.md', 'coordinate.md', 'authoring.md', 'environment.md'})
+                                        'writing.md', 'coordinate.md', 'authoring.md'})
 
     def test_on_demand_tracking_and_explanation_routes(self) -> None:
         tracking = (WORKFLOW / 'references/linear.md').resolve()
@@ -233,7 +233,7 @@ class PackageTests(unittest.TestCase):
         adaptations = provenance['integration'].get('helper_adaptations', {})
         self.assertLessEqual(set(adaptations), set(sources))
         targets = provenance['integration']['legacy_workflow_targets']
-        checked = 0
+        checked = set()
         for old, digest in sources.items():
             path = Path(old)
             if path.suffix not in {'.py', '.ps1'}:
@@ -242,8 +242,10 @@ class PackageTests(unittest.TestCase):
             normalized = destination.read_text(encoding='utf-8').encode('utf-8')
             expected = adaptations[old]['sha256_lf'] if old in adaptations else digest
             self.assertEqual(sha256(normalized).hexdigest(), expected, destination)
-            checked += 1
-        self.assertGreater(checked, 10)
+            checked.add(old)
+        reviewed = provenance['sources']['personal_skills']['reviewed_source_sha256']
+        self.assertEqual(checked, {p for p in reviewed if Path(p).parts[0] in targets
+                                   and Path(p).suffix in {'.py', '.ps1'}})
         license_text = (ROOT / 'LICENSES/pstack-MIT.txt').read_text(encoding='utf-8')
         self.assertEqual(sha256(license_text.encode('utf-8')).hexdigest(),
                          provenance['sources']['pstack']['license_sha256_lf'])

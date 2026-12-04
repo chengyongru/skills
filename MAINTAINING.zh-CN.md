@@ -28,7 +28,7 @@
 python -B "<plugin-root>/skills/workflow/scripts/workflow.py" paths
 ```
 
-`paths` 只读打印外部设置和任务目录；`log` 向包外日志追加清理过的 TSV 行；`worktrees --repo <repo>` 只读盘点已登记 worktree，不 fetch 或删除。GitHub、浏览器、PowerShell 和 Herdr 流程各有前置条件，详见对应工作流及 [runtime 约束](skills/workflow/references/runtime.md)。
+`paths` 只读打印外部设置和任务目录；`log` 向包外日志追加清理过的 TSV 行；`worktrees --repo <repo>` 只读盘点已登记 worktree，不 fetch 或删除。GitHub、浏览器和 PowerShell 流程各有前置条件，详见对应工作流及 [runtime 约束](skills/workflow/references/runtime.md)。
 
 ## 验证
 
@@ -37,7 +37,6 @@ python -B "<plugin-root>/skills/workflow/scripts/workflow.py" paths
 ```text
 python -B -m unittest discover -s tests -v
 python -B -m unittest discover -s skills/workflow/workflows/pr/worktree/tests -v
-python -B -m unittest discover -s skills/workflow/workflows/environment/worktree-right/scripts -p "test_*.py" -v
 ```
 
 若环境中有兼容的 nanobot 安装，包测试会执行原生 loader 测试；否则会明确跳过。原生集成检查应使用目标 nanobot 的同一环境。
