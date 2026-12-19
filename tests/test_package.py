@@ -20,6 +20,7 @@ HELPER = WORKFLOW / 'scripts/workflow.py'
 PACKAGE_PATHS = (
     'plugin.json', 'skills', 'LICENSE', 'LICENSES', 'THIRD_PARTY_NOTICES.md',
     'provenance.json', 'third_party', 'README.md', 'README.zh-CN.md',
+    'MAINTAINING.md', 'MAINTAINING.zh-CN.md',
 )
 
 
@@ -63,55 +64,23 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(manifest['name'], 'nanobot-workflows')
         self.assertEqual(manifest['repository'], 'https://github.com/chengyongru/skills')
         entries = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob('SKILL.md'))
-        self.assertIn('skills/workflow/SKILL.md', entries)
-        for entry in entries:
-            text = (ROOT / entry).read_text(encoding='utf-8')
-            self.assertLessEqual(len(text.splitlines()), 60, entry)
-            self.assertRegex(text, rf'(?m)^name: {Path(entry).parent.name}$')
-        root_links = document_links(WORKFLOW / 'SKILL.md')
-        self.assertIn((WORKFLOW / 'references/runtime.md').resolve(), root_links)
-        domain_names = {p.name for p in root_links if p.parent == (WORKFLOW / 'routes').resolve()}
-        self.assertEqual(domain_names, {'investigate.md', 'code.md', 'pr.md', 'verify.md',
-                                        'writing.md', 'coordinate.md', 'authoring.md'})
+        self.assertEqual(entries, ['skills/workflow/SKILL.md'])
+        text = (WORKFLOW / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertLess(len(text.splitlines()), 60)
+        self.assertRegex(text, r'(?m)^name: workflow$')
+        provenance = json.loads((ROOT / 'provenance.json').read_text(encoding='utf-8'))
+        self.assertEqual(manifest['version'], provenance['package']['version'])
 
-    def test_on_demand_tracking_and_explanation_routes(self) -> None:
-        tracking = (WORKFLOW / 'references/linear.md').resolve()
-        explanation = (WORKFLOW / 'references/explanation.md').resolve()
-        introduction = (WORKFLOW / 'workflows/pr/explain/workflow.md').resolve()
-        pr_linking = (WORKFLOW / 'references/linear-pr-links.md').resolve()
+    def test_on_demand_delivery_routes(self) -> None:
+        linking = 'references/linear-pr-links.md'
         expected = {
-            'SKILL.md': {tracking, explanation},
-            'playbooks/code/feature.md': {tracking},
-            'references/linear.md': {pr_linking},
-            'playbooks/pr/opening-a-pr.md': {pr_linking},
-            'workflows/pr/metadata/workflow.md': {pr_linking},
-            'routes/pr.md': {introduction},
-            'routes/investigate.md': {introduction},
-            'workflows/investigate/triage/workflow.md': {introduction},
-            'workflows/investigate/how/workflow.md': {explanation},
-            'playbooks/investigate/investigation.md': {explanation},
-            'workflows/investigate/teach/workflow.md': {explanation},
-            'workflows/pr/explain/workflow.md': {explanation},
-        }
-        for caller, targets in expected.items():
-            with self.subTest(caller=caller):
-                self.assertTrue(targets.issubset(set(document_links(WORKFLOW / caller))))
-
-    def test_design_and_worker_routes_reach_their_contracts(self) -> None:
-        expected = {
-            'references/runtime.md': {'references/worker.md'},
-            'references/worker.md': {'references/runtime.md', 'playbooks/pr/opening-a-pr.md'},
-            'routes/coordinate.md': {'workflows/coordinate/playbook/workflow.md'},
-            'workflows/code/architect/workflow.md': {
-                'workflows/coordinate/arena/workflow.md', 'references/runtime.md',
-                'workflows/investigate/why/workflow.md',
-            },
-            'playbooks/coordinate/multi-phase-plan.md': {
-                'workflows/coordinate/playbook/workflow.md', 'playbooks/code/prototype.md',
-            },
-            'workflows/coordinate/playbook/workflow.md': {
-                'playbooks/coordinate/pause-safely.md', 'workflows/coordinate/decision-log/workflow.md',
-            },
+            'SKILL.md': {'references/linear.md', 'routes/pr.md', 'projects/nanobot/workflow.md',
+                         'workflows/investigate/reframe/workflow.md', 'workflows/verify/public/workflow.md'},
+            'references/linear.md': {linking},
+            'playbooks/pr/opening-a-pr.md': {linking},
+            'workflows/pr/metadata/workflow.md': {linking},
+            'routes/pr.md': {'playbooks/pr/babysit.md', 'playbooks/pr/shipping.md',
+                             'workflows/pr/review/workflow.md', 'playbooks/coordinate/autopilot-stack.md'},
         }
         for caller, targets in expected.items():
             with self.subTest(caller=caller):
@@ -137,8 +106,7 @@ class PackageTests(unittest.TestCase):
         create = 'workflows/authoring/create-formal-verifier/workflow.md'
         maintain = 'workflows/authoring/maintain-formal-verifier/workflow.md'
         expected = {
-            'routes/verify.md': {f'{chart}/workflow.md'},
-            'routes/authoring.md': {create, maintain},
+            'SKILL.md': {f'{chart}/workflow.md'},
             f'{chart}/workflow.md': {f'{chart}/references/model-and-view.md',
                                     f'{chart}/references/tools.md', f'{chart}/references/render.md', create, maintain},
             create: {f'{chart}/workflow.md', maintain},
@@ -148,8 +116,6 @@ class PackageTests(unittest.TestCase):
             with self.subTest(caller=caller):
                 self.assertTrue({(WORKFLOW / target).resolve() for target in targets}.issubset(
                     set(document_links(WORKFLOW / caller))))
-        self.assertEqual(sorted(p.relative_to(WORKFLOW).as_posix() for p in WORKFLOW.rglob('SKILL.md')),
-                         ['SKILL.md'])
 
     def test_statechart_source_manifest_and_retained_fixtures(self) -> None:
         provenance = json.loads((ROOT / 'provenance.json').read_text(encoding='utf-8'))
@@ -222,8 +188,8 @@ class PackageTests(unittest.TestCase):
         for name, relative in targets.items():
             with self.subTest(capability=name):
                 self.assertIn((ROOT / relative).resolve(), visited)
-        for folder in ('playbooks', 'principles'):
-            for document in (WORKFLOW / folder).rglob('*.md'):
+        for document in WORKFLOW.rglob('*.md'):
+            if 'scripts' not in document.relative_to(WORKFLOW).parts:
                 with self.subTest(document=document.relative_to(WORKFLOW)):
                     self.assertIn(document.resolve(), visited)
 

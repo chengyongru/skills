@@ -53,10 +53,16 @@ def git(repo: str, *args: str) -> str:
 
 
 def worktrees(repo: str) -> list[dict[str, object]]:
-    raw = git(repo, 'worktree', 'list', '--porcelain', '-z')
+    try:
+        fields = git(repo, 'worktree', 'list', '--porcelain', '-z').split('\0')
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode != 129:
+            raise
+        # Git 2.34 on WSL only supports newline-delimited porcelain.
+        fields = git(repo, 'worktree', 'list', '--porcelain').split('\n')
     records: list[dict[str, object]] = []
     current: dict[str, object] = {}
-    for item in raw.split('\0'):
+    for item in fields:
         if not item:
             if current:
                 records.append(current)

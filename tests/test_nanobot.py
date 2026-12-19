@@ -52,17 +52,15 @@ class NativeLoaderTests(unittest.TestCase):
         self.assertEqual(self.loader.list_skills(), [])
         self.enable()
         names = sorted(entry['name'] for entry in self.loader.list_skills())
-        self.assertIn('workflow', names)
+        self.assertEqual(names, ['workflow'])
         summary = self.loader.build_skills_summary()
         summarized = sorted(re.findall(r'^- \*\*([^*]+)\*\*', summary, re.M))
         self.assertEqual(summarized, names)
         self.assertEqual(self.loader.get_always_skills(), [])
         for task in (
-            'review PR 123', 'how does cancellation work?', 'why did cancellation change?',
-            'reflect on this conversation; proposals only', 'architect this change; design only',
-            'sharpen compare startup time; do not change product code',
+            'review PR 123', 'check the CI and unresolved threads on PR 123',
+            'verify the nanobot WebUI through an isolated gateway',
             'reframe what we call sending the same job twice but only billing once',
-            'figure-it-out plan this cross-cutting change; do not implement',
             'statechart check this protocol without modifying product code',
             'create-formal-verification-skill for cancellation ownership',
             'maintain-formal-verification-skill audit only',
@@ -86,21 +84,14 @@ class NativeLoaderTests(unittest.TestCase):
             'projects/nanobot/webui/workflow.md',
             'references/linear.md',
             'references/linear-pr-links.md',
-            'references/explanation.md',
+            'routes/pr.md',
             'workflows/pr/explain/workflow.md',
-            'workflows/investigate/sharpen/workflow.md',
+            'workflows/pr/review/scripts/changed_line.py',
             'workflows/investigate/reframe/workflow.md',
-            'workflows/investigate/how/workflow.md',
-            'workflows/investigate/why/workflow.md',
-            'workflows/authoring/reflect/workflow.md',
-            'workflows/code/architect/workflow.md',
-            'workflows/coordinate/playbook/workflow.md',
-            'playbooks/coordinate/multi-phase-plan.md',
             'playbooks/pr/opening-a-pr.md',
-            'references/worker.md',
-            'workflows/investigate/catch-up/workflow.md',
-            'principles/explain-the-number.md',
-            'workflows/verify/benchmark/workflow.md',
+            'playbooks/pr/worktree-cleanup.md',
+            'playbooks/coordinate/autopilot-stack.md',
+            'workflows/verify/public/workflow.md',
             'workflows/verify/statechart/workflow.md',
             'workflows/verify/statechart/references/model-and-view.md',
             'workflows/verify/statechart/scripts/statechart.ts',

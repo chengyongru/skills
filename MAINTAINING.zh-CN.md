@@ -4,23 +4,11 @@
 
 本文面向维护者；普通用户的安装与首次使用见 [README](README.zh-CN.md)。
 
-## 旧版迁移
+## 升级到 2.x
 
-没有旧安装的用户可跳过本节。
-
-- 旧调用 `$pr-review`、`$verify`、`$how`、`$poteto-mode` 等改为 `$workflow <任务或方法>`。
-- 先确认旧 standalone skill 的安装路径和归属，再移出发现目录；保留本地修改。Workspace skills 优先于插件，残留副本会增加 skill 摘要条目。
-- 替换旧 pstack 插件前先禁用它；两者同时启用会保留旧插件的 54 条描述。
-- 不要因 skill 是源码链接就删除源码目录。确认链接、安装副本和归属后再操作。
-- 工作流偏好存放于 `<agent-workspace>/.nanobot-workflows/`。不会自动迁移或删除 `.pstack/` 状态；只迁移明确选择且受支持的偏好字段。
-
-## 项目适配与按需加载
-
-先读取目标仓库的 `AGENTS.md`、贡献指南、项目配置、脚本和 CI，再使用项目自己的命令与验收要求。优先使用项目已有验证器；仅在需要设计验证方案时使用公开接口验证流程。
-
-项目专用流程见[项目适配层](skills/workflow/references/project.md)。随包提供的 [HKUDS/nanobot 适配](skills/workflow/projects/nanobot/workflow.md)适用于该仓库及其 fork；其他项目按自身工程配置执行。
-
-插件入口是 `skills/workflow/SKILL.md`，按需路由到 `routes/`、`workflows/`、`projects/`、`playbooks/`、`principles/`、`references/` 和辅助脚本；这些内部文档不是独立 skill。
+- [工作流索引](skills/workflow/SKILL.md)是唯一入口。原先指定通用编程、调查、写作或任务编排方法的提示词，改为直接描述任务。检查定时任务是否引用了具体文件路径。[nanobot 验证流程](skills/workflow/projects/nanobot/workflow.md)仅用于该仓库及确认过的 fork。
+- 用 `SkillsLoader(workspace).list_skills()` 核对加载路径。同名 workspace skill 优先于插件。迁移前核对本地改动，将旧插件和独立副本备份到发现目录之外，不要移动链接指向的源码。
+- 整包替换，不要叠加复制。审阅并重新启用后，核实加载来源和 `$workflow` 调用。保留已有的外部状态。
 
 共享 helper 使用实际安装路径调用，且用 `-B` 避免写入 bytecode：
 
@@ -28,7 +16,7 @@
 python -B "<plugin-root>/skills/workflow/scripts/workflow.py" paths
 ```
 
-`paths` 只读打印外部设置和任务目录；`log` 向包外日志追加清理过的 TSV 行；`worktrees --repo <repo>` 只读盘点已登记 worktree，不 fetch 或删除。GitHub、浏览器和 PowerShell 流程各有前置条件，详见对应工作流及 [runtime 约束](skills/workflow/references/runtime.md)。
+`paths` 只读打印外部设置和任务目录；`log` 向包外日志追加清理过的 TSV 行；`worktrees --repo <repo>` 只读盘点已登记 worktree，不 fetch 或删除。
 
 ## 验证
 

@@ -18,3 +18,11 @@ python <skill>\scripts\pr_metadata.py update <PR> --repo <OWNER/REPO> --title $t
 ```
 
 Omit `--title` or `--body` to preserve that field. Report before/after, changed fields, verification, and no-op state.
+
+## Verify public screenshots and GIFs
+
+A `user-attachments/assets/…` link can return 404 even when the rendered image works.
+
+1. Without cookies or authentication, GET `https://api.github.com/repos/{owner}/{repo}/issues/{pr_number}` with `Accept: application/vnd.github.full+json`.
+2. Match each expected image by caption and position to its `<img src>` in `body_html`. Fetch the rendered images anonymously and compare their bytes with the local originals. Keep temporary signed URLs out of logs, files and reports.
+3. Report matches out of the expected total and identify any missing, unreachable or mismatched images.
