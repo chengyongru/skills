@@ -88,8 +88,12 @@ class PortableCliTests(unittest.TestCase):
                                 creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
 
     def assert_clean(self):
-        wait_for(lambda: not list(self.outputs.iterdir()) and not list(self.tmp.iterdir()),
-                 'Owned staging/temp directories were not cleaned')
+        try:
+            wait_for(lambda: not list(self.outputs.iterdir()) and not list(self.tmp.iterdir()),
+                     'Owned staging/temp directories were not cleaned')
+        except AssertionError as error:
+            remaining = [str(p.relative_to(self.root)) for d in (self.outputs, self.tmp) for p in d.rglob('*')]
+            self.fail(f'{error}: {remaining}')
 
     def checker_tree(self):
         marker = self.root / 'ready.json'

@@ -166,7 +166,16 @@ def supervise(stage: Path, temporary: Path, command: list[str]) -> int:
             if job:
                 job.close()
             for directory in (stage, temporary):
-                shutil.rmtree(directory)
+                # Windows can still hold the checker's cwd after the Job reports zero active processes.
+                deadline = time.monotonic() + 2
+                while True:
+                    try:
+                        shutil.rmtree(directory)
+                        break
+                    except PermissionError as exc:
+                        if os.name != 'nt' or exc.winerror != 32 or time.monotonic() >= deadline:
+                            raise
+                        time.sleep(0.05)
 
 
 if __name__ == '__main__':
