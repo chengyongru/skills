@@ -4,23 +4,11 @@
 
 For maintainers. For installation and first use, see the [README](README.md).
 
-## Migrate older installs
+## Upgrade to 2.x
 
-Users without an older install can skip this section.
-
-- Replace legacy calls such as `$pr-review`, `$verify`, `$how`, and `$poteto-mode` with `$workflow <task or method>`.
-- Confirm the path and ownership of old standalone skills before moving them out of discovery paths; preserve local changes. Workspace skills take precedence over plugins, and leftover copies add entries to the skill summary.
-- Disable the old `pstack` plugin before replacing it. Enabling both leaves the old plugin's 54 descriptions in place.
-- Do not delete a source directory just because a skill was linked from it. Confirm the link, installed copy, and ownership first.
-- Workflow preferences live in `<agent-workspace>/.nanobot-workflows/`. `.pstack/` state is neither migrated nor removed automatically; migrate only explicitly selected, supported preference fields.
-
-## Project adaptation and on-demand loading
-
-Read the target repository's `AGENTS.md`, contribution guide, project configuration, scripts, and CI first. Use its commands and acceptance criteria. Prefer existing project verifiers; design a verification approach with public interfaces only when needed.
-
-Project-specific procedures live in the [project adapter layer](skills/workflow/references/project.md). The included [HKUDS/nanobot adapter](skills/workflow/projects/nanobot/workflow.md) applies to that repository and its forks; use each other project's own engineering configuration.
-
-The discoverable entry is `skills/workflow/SKILL.md`. It routes on demand to `routes/`, `workflows/`, `projects/`, `playbooks/`, `principles/`, `references/`, and helper scripts; these internal documents are not standalone skills.
+- [The index](skills/workflow/SKILL.md) is the only entry. Replace prompts for retired coding, investigation, writing or orchestration methods with the task itself. Check scheduled prompts for direct paths. The [nanobot checks](skills/workflow/projects/nanobot/workflow.md) apply to that repo and confirmed forks only.
+- Check the active path with `SkillsLoader(workspace).list_skills()`. Same-name workspace skills override plugins. Compare local edits and back up the plugin and any standalone installation outside discovery before migration. Never move the source behind a link.
+- Replace the entire reviewed package, not individual files. Re-enable after review, then verify the source and `$workflow` invocation. Leave existing external state untouched.
 
 Run the shared helper from its installed path with `-B` to avoid writing bytecode:
 
@@ -28,7 +16,7 @@ Run the shared helper from its installed path with `-B` to avoid writing bytecod
 python -B "<plugin-root>/skills/workflow/scripts/workflow.py" paths
 ```
 
-`paths` prints external settings and task directories without writing state. `log` appends sanitized TSV rows to an external log. `worktrees --repo <repo>` reads registered worktrees without fetching or deleting them. GitHub, browser, and PowerShell workflows have prerequisites; see the relevant workflow and [runtime contract](skills/workflow/references/runtime.md).
+`paths` prints external settings and task directories without writing state. `log` appends sanitized TSV rows to an external log. `worktrees --repo <repo>` reads registered worktrees without fetching or deleting them.
 
 ## Verify changes
 

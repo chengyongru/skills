@@ -80,16 +80,20 @@ class PortableCliTests(unittest.TestCase):
         self.config = self.spec.with_suffix('.cfg')
         self.config.write_text('INIT Init\nNEXT Next\n', encoding='utf-8')
 
-    def start(self, *args: str):
+    def start(self, *args: str, cwd: Path | None = None):
         return subprocess.Popen([NODE, '--disable-warning=ExperimentalWarning', str(self.entry),
                                  str(self.spec), '--out', str(self.outputs / 'out'), *args],
-                                env=self.env, cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                env=self.env, cwd=cwd or self.root, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 text=True, encoding='utf-8',
                                 creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
 
     def assert_clean(self):
-        wait_for(lambda: not list(self.outputs.iterdir()) and not list(self.tmp.iterdir()),
-                 'Owned staging/temp directories were not cleaned')
+        try:
+            wait_for(lambda: not list(self.outputs.iterdir()) and not list(self.tmp.iterdir()),
+                     'Owned staging/temp directories were not cleaned')
+        except AssertionError as error:
+            remaining = [str(p.relative_to(self.root)) for d in (self.outputs, self.tmp) for p in d.rglob('*')]
+            self.fail(f'{error}: {remaining}')
 
     def checker_tree(self):
         marker = self.root / 'ready.json'
@@ -106,7 +110,10 @@ class PortableCliTests(unittest.TestCase):
     def exercise_stop(self, action: str):
         marker = self.checker_tree()
         cancel = self.root / 'cancel'
-        process = self.start('--timeout', '2' if action == 'timeout' else '30', '--cancel-file', str(cancel))
+        launch = self.root / 'launch'
+        launch.mkdir()
+        process = self.start('--timeout', '2' if action == 'timeout' else '30', '--cancel-file', str(cancel),
+                             cwd=launch)
         receipts = []
         try:
             wait_for(lambda: marker.exists() and marker.stat().st_size > 0, 'Checker never reached readiness')
@@ -125,6 +132,17 @@ class PortableCliTests(unittest.TestCase):
             for receipt in receipts:
                 wait_for(receipt.stopped, f'Owned descendant {receipt.pid} survived {action}')
             self.assertEqual(stderr, '' if action == 'parent-exit' else f'{"timeout" if action == "timeout" else "cancelled"} stopped the check, so the command wrote nothing.\n')
+            if os.name == 'nt' and action == 'parent-exit':
+                # The detached owner can still hold its cwd after removing the last scratch directory.
+                def released():
+                    try:
+                        launch.rmdir()
+                    except PermissionError as exc:
+                        if exc.winerror != 32:
+                            raise
+                        return False
+                    return True
+                wait_for(released, 'Detached owner did not release its working directory')
             self.assert_clean()
         finally:
             if process.poll() is None:
