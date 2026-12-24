@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package": {
     "name": "nanobot-workflows",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "repository": "https://github.com/chengyongru/skills"
   },
   "sources": {
@@ -139,6 +139,7 @@
     },
     "decisions": [
       "Index fixed procedures and their adjacent helpers from one workflow entry.",
+      "Connect PR publication, fixes and authorized rebases to the same CI follow-up. Keep status requests read-only.",
       "Preserve the paths used by scheduled Reframe, project checks, worktree tests and Statechart CI.",
       "Carry over WSL WebUI, WezTerm, squash cleanup and anonymous PR attachment checks without host-specific account paths."
     ]

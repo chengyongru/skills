@@ -73,13 +73,20 @@ class PackageTests(unittest.TestCase):
 
     def test_on_demand_delivery_routes(self) -> None:
         linking = 'references/linear-pr-links.md'
+        ci = 'playbooks/pr/babysit.md'
+        fix = 'workflows/pr/fix/workflow.md'
+        rebase = 'workflows/pr/rebase/workflow.md'
         expected = {
             'SKILL.md': {'references/linear.md', 'routes/pr.md', 'projects/nanobot/workflow.md',
                          'workflows/investigate/reframe/workflow.md', 'workflows/verify/public/workflow.md'},
             'references/linear.md': {linking},
-            'playbooks/pr/opening-a-pr.md': {linking},
+            'playbooks/pr/opening-a-pr.md': {linking, ci},
+            fix: {ci, rebase, 'workflows/pr/metadata/workflow.md'},
+            rebase: {ci},
+            ci: {fix, rebase},
+            'playbooks/pr/shipping.md': {ci},
             'workflows/pr/metadata/workflow.md': {linking},
-            'routes/pr.md': {'playbooks/pr/babysit.md', 'playbooks/pr/shipping.md',
+            'routes/pr.md': {ci, 'playbooks/pr/shipping.md',
                              'workflows/pr/review/workflow.md', 'playbooks/coordinate/autopilot-stack.md'},
         }
         for caller, targets in expected.items():

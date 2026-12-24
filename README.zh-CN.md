@@ -25,11 +25,13 @@
 ```text
 $workflow 介绍 PR #123 解决的问题，先不审查实现。
 $workflow 检查 PR #123 的 CI 和未解决的讨论，不发评论。
+$workflow 修好 PR #123 失败的测试，推送后跟进 CI，不合并。
 $workflow 验证 nanobot WebUI 的聊天记录刷新后能否恢复。
 $workflow reframe 我们把多个请求合在一起发送，但要给每个调用方单独返回结果。
 ```
 
-- GitHub 支持工作树、审查、修复、变基、标签、标题与正文、创建 PR、依赖链和合并。查看状态不会触发写操作或自动监控。
-- 正式开发或修复时，有已授权的 Linear 集成就先复用匹配的 Issue，查无匹配且目标明确才新建。可明确跳过。PR 按交付范围使用 `Resolves`、`Contributes to` 或 `Related to`。讨论和只读审查不自动建单。
+- 问 PR 状态时只查一次。创建 PR 或推送改动后，助手会跟进最新提交的 CI，失败先查日志。你可以指定推送后就停。这个流程不会安装后台服务。
+- 操作范围取决于本次要求和已有授权。只要求本地变基就不推送。已授权通过变基更新该 PR 时，助手核对分支后直接推送，远端出现新提交就停下核查。合并需要单独授权。
+- 用 Linear 跟踪的工作优先复用匹配的 Issue，查询成功、没有匹配且目标明确才新建。可以明确跳过跟踪。讨论和只读审查不建单。
 - `reframe` 从原始描述和代码中找出行业术语，核对实际用例后改写描述。`sharpen` 只改写任务，`ketchup` 汇总进展和待决事项，`recall` 回溯指定话题，`pause` 和 `pickup` 用于交接。
 - [`statechart`](skills/workflow/workflows/verify/statechart/workflow.md) 用 TLC 检查有界 TLA+ 模型，输出 Mermaid 路径。`create-formal-verification-skill` 和 `maintain-formal-verification-skill` 用于创建或维护可复跑的检查。需要单独准备 [Node、Python、Java 和 TLC](skills/workflow/workflows/verify/statechart/references/tools.md)。结论只适用于所检查的模型和范围，反例需要回到实际代码核对。

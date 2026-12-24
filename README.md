@@ -25,11 +25,13 @@ In WebUI **Apps**, switch the filter from **Ready** to **Apps**, review **Nanobo
 ```text
 $workflow Explain the user problem behind PR #123 without reviewing the implementation.
 $workflow Check CI and unresolved threads for PR #123 without posting.
+$workflow Fix the failing test on PR #123, push the fix and follow CI. Don't merge.
 $workflow Verify nanobot WebUI chat replay after refresh.
 $workflow reframe We combine requests into one batch but send each caller a distinct result.
 ```
 
-- GitHub operations cover worktrees, review, fix, rebase, labels, metadata, opening PRs, stacks and merging. A status check never starts a watcher or publishes changes.
-- Formal development and repair use authorized Linear tools unless you opt out. Reuse a matching Issue and create one only after a successful search with a clear destination. Use `Resolves`, `Contributes to` or `Related to` according to delivery scope. Discussions and read-only reviews do not create Issues.
+- Asking for status gives a read-only snapshot. After opening a PR or pushing changes, the assistant follows CI on the latest commit and investigates failures unless you set an earlier stopping point. This does not install a background service.
+- Your instructions and standing permissions determine what can change. A local rebase stays local. If you already authorized updating that PR by rebase, the assistant verifies the branch and pushes with an explicit lease. Merging requires its own authorization.
+- For work tracked in Linear, the assistant reuses a matching Issue and creates one only after a successful search with a clear destination. You can opt out. Discussions and read-only reviews do not create Issues.
 - `reframe` checks industry terms against real examples and rewrites your description. `sharpen` rewrites a task without executing it, `ketchup` summarizes progress and pending decisions, `recall` retrieves prior work, and `pause` and `pickup` handle handoffs.
 - [`statechart`](skills/workflow/workflows/verify/statechart/workflow.md) checks bounded TLA+ models with TLC and shows Mermaid paths. `create-formal-verification-skill` and `maintain-formal-verification-skill` manage rerunnable checks. Supply [Node, Python, Java and TLC](skills/workflow/workflows/verify/statechart/references/tools.md) separately. Results cover only the explored model and bounds. Check counterexamples against the implementation.
